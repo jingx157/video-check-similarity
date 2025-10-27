@@ -2,6 +2,16 @@ import cv2
 import numpy as np
 from PIL import Image
 import imagehash
+import hashlib
+
+def md5sum(path: str) -> str:
+    """Compute MD5 hash of a file in chunks to avoid loading large files fully."""
+    hash_md5 = hashlib.md5()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(8192), b""):
+            hash_md5.update(chunk)
+    return hash_md5.hexdigest()
+
 
 def compute_phash(img_bgr) -> np.ndarray:
     """Return packed 64-bit pHash as uint8 array of length 8."""

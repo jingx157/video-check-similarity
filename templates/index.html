@@ -9,43 +9,53 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/static/style.css" />
+    <script>
+      window.onload = async () => {
+        const res = await fetch("/config");
+        const cfg = await res.json();
+        if (cfg.last_dir)
+          document.getElementById("videoDir").value = cfg.last_dir;
+      };
+    </script>
   </head>
   <body>
     <div class="container py-5">
       <h2 class="mb-4">🎬 Video Similarity Checker</h2>
       <div class="card p-4">
-        <div class="mb-3">
-          <label for="videoFile" class="form-label">Choose a video</label>
+        <div class="card p-3 mb-4">
+          <h5>📁 Load Directory of Videos</h5>
           <input
+            type="text"
+            id="videoDir"
             class="form-control"
-            type="file"
-            multiple
-            id="videoFile"
-            accept="video/*"
+            placeholder="Enter directory path"
           />
+          <button id="loadBtn" class="btn btn-success mt-2">
+            Load Directory
+          </button>
+          <div id="dirStatus" class="mt-2"></div>
         </div>
-        <div class="form-check mt-3">
+
+        <div class="card p-3 mb-4">
+          <h5>🎬 Check New Video(s)</h5>
           <input
-            class="form-check-input"
-            type="checkbox"
-            id="checkDuplicate"
-            checked
+            type="file"
+            id="videoFile"
+            multiple
+            accept="video/*"
+            class="form-control"
           />
-          <label class="form-check-label" for="checkDuplicate">
-            Check if video already exists (detect duplicates)
-          </label>
+          <button id="checkBtn" class="btn btn-primary mt-2">
+            Check Against DB
+          </button>
+          <button id="addBtn" class="btn btn-secondary mt-2">
+            Add Checked (Unique Only)
+          </button>
+          <div id="uploadStatus" class="mt-3"></div>
         </div>
-        <button id="uploadBtn" class="btn btn-primary">Upload & Check</button>
-        <div id="uploadStatus" class="mt-3 text-muted">Idle.</div>
       </div>
-
-      <div id="result" class="mt-4"></div>
-
-      <hr class="my-5" />
-
-      <h5>Indexed Videos</h5>
-      <div id="videos"></div>
     </div>
+
     <script src="/static/script.js"></script>
   </body>
 </html>
